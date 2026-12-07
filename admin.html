@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="km" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Explore Cambodia</title>
+  <meta name="theme-color" content="#064E3B">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Noto+Serif+Khmer:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/admin.css" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ec-theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', t);
+        document.documentElement.lang = localStorage.getItem('ec-lang') || 'km';
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="admin" class="adm-body">
+  <div id="adminRoot" class="adm-root"><div class="text-center py-5"><span class="loader-dots"></span></div></div>
+
+  <!-- confirm dialog -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-body p-4"><p id="confirmMsg" class="mb-0 fs-6"></p></div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-outline-green" data-bs-dismiss="modal" id="confirmNo"></button>
+        <button type="button" class="btn btn-danger" id="confirmYes"></button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- image from URL -->
+  <div class="modal fade" id="urlModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="urlTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <input type="url" class="form-control" id="urlInput" placeholder="https://example.com/photo.jpg">
+        <div class="invalid-feedback" id="urlErr"></div>
+        <p class="small text-muted-ec mt-2 mb-0" id="urlHint"></p>
+      </div>
+      <div class="modal-footer border-0 pt-0"><button type="button" class="btn btn-gold" id="urlSave"></button></div>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/provinces.js"></script>
+  <script src="js/overrides.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
